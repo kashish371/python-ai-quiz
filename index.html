@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+
+    .quiz-container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .options label {
+      background: #ffffff;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .options input[type="radio"] {
+      margin-right: 10px;
+    }
+
+    .options label:hover {
+      background: #f1f1f1;
+    }
+
+    #submit-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #submit-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    #result {
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .summary {
+      margin-top: 20px;
+    }
+
+    .summary-item {
+      margin-bottom: 15px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    .correct {
+      color: green;
+      font-weight: bold;
+    }
+
+    .wrong {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="quiz-container">
+    <h1>HTML/CSS/JS Quiz</h1>
+    <div id="quiz"></div>
+    <button id="submit-btn" disabled>Submit Answer</button>
+    <div id="result"></div>
+    <div class="summary" id="summary"></div>
+  </div>
+
+  <script>
+    let userName = prompt("Enter your name to start the quiz:");
+
+if (!userName || userName.trim() === "") {
+  alert("Name is required to continue!");
+  // Optionally, you can reload the page or stop further actions
+  location.reload(); // or return;
+}
+
+    const questions = [
+  {
+    question: "Which function is used to display output in Python?",
+    options: ["display()", "print()", "input()", "show()"],
+    answer: "print()"
+  },
+  {
+    question: "Which function is used to take input from the user?",
+    options: ["print()", "scan()", "input()", "get()"],
+    answer: "input()"
+  },
+  {
+    question: "What will be the output?<br>print('Hello')",
+    options: ["Error", "hello", "Hello", "Nothing"],
+    answer: "Hello"
+  },
+  {
+    question: "Which statement is used for decision making in Python?",
+    options: ["loop", "function", "if-else", "print"],
+    answer: "if-else"
+  },
+  {
+    question: "What will be the output?<br>x = 10<br><br>if x > 5:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('Greater')<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('Smaller')",
+    options: ["Smaller", "Greater", "Error", "Nothing"],
+    answer: "Greater"
+  },
+ 
+  
+  {
+    question: "What will be the output?<br>for i in range(3):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i)",
+    options: ["1 2 3", "0 1 2", "0 1 2 3", "Error"],
+    answer: "0 1 2"
+  },
+  {
+    question: "Which data type stores multiple values in a single variable?",
+    options: ["int", "float", "list", "string"],
+    answer: "list"
+  },
+  {
+    question: "Which symbol is used to create a dictionary in Python?",
+    options: ["[]", "()", "{}", "<>"],
+    answer: "{}"
+  },
+  {
+    question: "What will be the output?<br>student = {'name':'Rahul','age':20}<br><br>print(student['name'])",
+    options: ["age", "Rahul", "20", "Error"],
+    answer: "Rahul"
+  },
+  {
+    question: "What will be the output?<br>numbers = [10, 20, 30]<br><br>print(len(numbers))",
+    options: ["10", "20", "3", "Error"],
+    answer: "3"
+  },
+  {
+    question: "What does AI stand for?",
+    options: ["Automated Internet", "Artificial Intelligence", "Artificial Integration", "Advanced Interface"],
+    answer: "Artificial Intelligence"
+  },
+  {
+    question: "Which of the following is an example of AI?",
+    options: ["Calculator", "Voice Assistant", "Keyboard", "Mouse"],
+    answer: "Voice Assistant"
+  },
+  {
+    question: "Machine Learning is a subset of:",
+    options: ["Web Development", "Cyber Security", "Artificial Intelligence", "Networking"],
+    answer: "Artificial Intelligence"
+  },
+  {
+    question: "Which platform uses recommendation systems?",
+    options: ["YouTube", "Calculator", "Notepad", "Paint"],
+    answer: "YouTube"
+  },
+  {
+    question: "Which type of learning uses labeled data?",
+    options: ["Reinforcement Learning", "Supervised Learning", "Unsupervised Learning", "Deep Learning"],
+    answer: "Supervised Learning"
+  },
+  {
+    question: "Which type of learning finds hidden patterns?",
+    options: ["Supervised Learning", "Reinforcement Learning", "Unsupervised Learning", "Neural Learning"],
+    answer: "Unsupervised Learning"
+  },
+  {
+    question: "Which learning method uses rewards and penalties?",
+    options: ["Reinforcement Learning", "Supervised Learning", "Deep Learning", "Unsupervised Learning"],
+    answer: "Reinforcement Learning"
+  },
+  {
+    question: "Spam email detection is an example of:",
+    options: ["Gaming", "Deep Learning", "Machine Learning", "Networking"],
+    answer: "Machine Learning"
+  },
+  {
+    question: "Deep Learning is mainly inspired by:",
+    options: ["Internet", "Human Brain", "Database", "Operating System"],
+    answer: "Human Brain"
+  },
+  {
+    question: "Which technology is used in ChatGPT?",
+    options: ["Deep Learning", "Networking", "Compiler Design", "DBMS"],
+    answer: "Deep Learning"
+  },
+  {
+    question: "Which of the following uses Deep Learning?",
+    options: ["Face Recognition", "Keyboard", "Mouse", "Printer"],
+    answer: "Face Recognition"
+  },
+  {
+    question: "Which requires larger datasets?",
+    options: ["Machine Learning", "Deep Learning", "HTML", "CSS"],
+    answer: "Deep Learning"
+  },
+  {
+    question: "Which requires higher computing power?",
+    options: ["Machine Learning", "Deep Learning", "MS Word", "Calculator"],
+    answer: "Deep Learning"
+  },
+  {
+    question: "Neural Networks are inspired by:",
+    options: ["Mobile Phones", "Human Brain", "Television", "Routers"],
+    answer: "Human Brain"
+  },
+  {
+    question: "Which layer receives input data?",
+    options: ["Output Layer", "Hidden Layer", "Input Layer", "Neural Layer"],
+    answer: "Input Layer"
+  },
+  {
+    question: "Which layer processes information?",
+    options: ["Input Layer", "Hidden Layer", "Output Layer", "Signal Layer"],
+    answer: "Hidden Layer"
+  },
+  {
+    question: "Which layer produces final output?",
+    options: ["Hidden Layer", "Output Layer", "Input Layer", "Processing Layer"],
+    answer: "Output Layer"
+  },
+  {
+    question: "Which Python library is used for ML?",
+    options: ["TensorFlow", "Scikit-learn", "NumPy", "All of these"],
+    answer: "All of these"
+  },
+  {
+    question: "TensorFlow is mainly used for:",
+    options: ["Gaming", "Deep Learning", "Networking", "Designing"],
+    answer: "Deep Learning"
+  },
+  {
+    question: "Which of the following is a Deep Learning application?",
+    options: ["Self-driving Cars", "Keyboard", "Calculator", "Mouse"],
+    answer: "Self-driving Cars"
+  },
+  {
+    question: "Which technology powers voice assistants?",
+    options: ["Deep Learning", "HTML", "CSS", "Excel"],
+    answer: "Deep Learning"
+  },
+  {
+    question: "Which AI application recommends movies?",
+    options: ["Recommendation System", "Paint", "Keyboard", "Scanner"],
+    answer: "Recommendation System"
+  },
+  {
+    question: "Which field helps machines learn from data?",
+    options: ["Networking", "Machine Learning", "Animation", "Hardware"],
+    answer: "Machine Learning"
+  },
+  {
+    question: "Which AI branch creates human-like responses?",
+    options: ["Networking", "Deep Learning", "Generative AI", "Hardware"],
+    answer: "Generative AI"
+  },
+  {
+    question: "Which of these is an AI chatbot?",
+    options: ["Photoshop", "ChatGPT", "Excel", "VLC"],
+    answer: "ChatGPT"
+  },
+  {
+    question: "What is the full form of ML?",
+    options: ["Machine Language", "Machine Learning", "Modern Learning", "Multi Learning"],
+    answer: "Machine Learning"
+  },
+  {
+    question: "Which of the following is NOT an AI application?",
+    options: ["Face Unlock", "Netflix Recommendation", "Calculator", "Voice Assistant"],
+    answer: "Calculator"
+  },
+  {
+    question: "Which learning method improves using experience?",
+    options: ["Machine Learning", "HTML", "CSS", "Networking"],
+    answer: "Machine Learning"
+  },
+  {
+    question: "Deep Learning uses:",
+    options: ["Databases", "Neural Networks", "Routers", "Compilers"],
+    answer: "Neural Networks"
+  },
+  {
+    question: "Which AI field is used in image recognition?",
+    options: ["Deep Learning", "Web Development", "Networking", "Hardware"],
+    answer: "Deep Learning"
+  },
+  {
+    question: "Which company developed ChatGPT?",
+    options: ["Apple", "Microsoft", "OpenAI", "Amazon"],
+    answer: "OpenAI"
+  },
+  {
+    question: "Which app commonly uses AI filters?",
+    options: ["Instagram", "Notepad", "Paint", "Calculator"],
+    answer: "Instagram"
+  },
+  {
+    question: "Which AI technology is used in medical diagnosis?",
+    options: ["Deep Learning", "CSS", "Excel", "Keyboard"],
+    answer: "Deep Learning"
+  },
+  {
+    question: "Which of these is a Python library?",
+    options: ["TensorFlow", "Google Chrome", "MS Paint", "VLC"],
+    answer: "TensorFlow"
+  },
+  {
+    question: "Which system translates languages automatically?",
+    options: ["Neural Networks", "Keyboard", "Mouse", "Printer"],
+    answer: "Neural Networks"
+  },
+  {
+    question: "Which AI application detects fraud in banking?",
+    options: ["Machine Learning", "HTML", "CSS", "Hardware"],
+    answer: "Machine Learning"
+  },
+  {
+    question: "Which AI branch is best for complex tasks?",
+    options: ["Machine Learning", "Deep Learning", "Networking", "Hardware"],
+    answer: "Deep Learning"
+  },
+  {
+    question: "Which of these is an advantage of AI?",
+    options: ["Automation", "Accuracy", "Faster Decisions", "All of these"],
+    answer: "All of these"
+  },
+  {
+    question: "Which of the following is a limitation of Deep Learning?",
+    options: ["Requires large datasets", "Requires powerful hardware", "Slow training", "All of these"],
+    answer: "All of these"
+  },
+  {
+    question: "Which technology is used in autonomous vehicles?",
+    options: ["Deep Learning", "Paint", "Excel", "Scanner"],
+    answer: "Deep Learning"
+  }
+];
+
+
+    let current = 0;
+    let score = 0;
+    const userAnswers = [];
+
+    const quizDiv = document.getElementById("quiz");
+    const submitBtn = document.getElementById("submit-btn");
+    const resultDiv = document.getElementById("result");
+    const summaryDiv = document.getElementById("summary");
+
+    function decodeHTML(str) {
+      return str.replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+    }
+
+    function loadQuestion() {
+      const q = questions[current];
+      quizDiv.innerHTML = `
+        <div class="question">
+          <h2>Q${current + 1}: ${q.question}</h2>
+          <div class="options">
+            ${q.options.map(option => `
+              <label>
+                <input type="radio" name="option" value="${decodeHTML(option)}" />
+                ${option}
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      submitBtn.disabled = true;
+      document.querySelectorAll("input[name='option']").forEach(input => {
+        input.addEventListener('change', () => {
+          submitBtn.disabled = false;
+        });
+      });
+    }
+
+   submitBtn.addEventListener("click", () => {
+  submitBtn.disabled = true; // prevent double submissions
+
+  const selectedOption = document.querySelector("input[name='option']:checked");
+  const selectedValue = selectedOption ? selectedOption.value : null;
+
+  const correctAnswer = decodeHTML(questions[current].answer);
+
+  userAnswers.push({
+    question: questions[current].question,
+    selected: selectedValue,
+    correct: correctAnswer
+  });
+
+  if (selectedValue === correctAnswer) {
+    score++;
+  }
+
+  current++;
+
+  if (current < questions.length) {
+    setTimeout(loadQuestion, 300); // tiny delay to avoid event issues
+  } else {
+    quizDiv.innerHTML = "";
+    submitBtn.style.display = "none";
+    resultDiv.textContent = `Quiz Completed! Your Score: ${score}/${questions.length}`;
+    showSummary();
+  }
+});
+    
+
+    function showSummary() {
+  summaryDiv.innerHTML = `
+    <h2>Answer Review:</h2>
+    <p><strong>Total Score: ${score}/${questions.length}</strong></p>
+    ${userAnswers.map((item, index) => {
+      const isCorrect = item.selected === item.correct;
+      return `
+        <div class="summary-item">
+          <p><strong>Q${index + 1}:</strong> ${decodeHTML(item.question)}</p>
+          <p>Your Answer: <span class="${isCorrect ? 'correct' : 'wrong'}">${item.selected || "No answer"}</span></p>
+          ${!isCorrect ? `<p>Correct Answer: <span class="correct">${item.correct}</span></p>` : ''}
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+
+    loadQuestion();
+  </script>
+</body>
+</html>
